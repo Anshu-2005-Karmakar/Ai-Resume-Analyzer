@@ -1,0 +1,16 @@
+B.Tech Computer Science Engineering
+
+Skills:
+Python
+Pandas
+NumPy
+SQL
+Machine Learning
+Git
+
+Projects:
+Customer Churn Prediction
+Student Performance Prediction
+
+Education:
+B.Tech Computer Science Engineering

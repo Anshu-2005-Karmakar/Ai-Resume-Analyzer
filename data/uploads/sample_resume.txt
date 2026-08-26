@@ -1,0 +1,63 @@
+ALEX CHEN
+ASPIRING DATA SCIENTIST
+Email: alex.chen@example.com
+linkedin.com/in/alexchen-demo
+
+Phone: +1 (555) 019-2834
+
+Location: San Francisco, CA
+
+LinkedIn:
+
+PROFESSIONAL SUMMARY
+Detail-oriented and analytical Data Science enthusiast with hands-on experience in machine learning
+workflows, statistical analysis, and data manipulation. Proven track record through practical internship
+experience building data pipelines and predictive models. Proficient in Python, SQL, and core machine
+learning libraries.
+
+TECHNICAL SKILLS
+Programming Languages
+
+Python, SQL
+
+Data Processing & Analysis Pandas, NumPy
+Machine Learning
+
+Scikit-learn
+
+Tools & Frameworks
+
+Git, Jupyter Notebook, Relational Databases
+
+EXPERIENCE
+Data Science Intern
+Tech Analytics Solutions | Duration: 3 Months
+
+• Engineered data pipelines using Python, Pandas, and NumPy to clean, transform, and preprocess
+structured datasets.
+• Implemented predictive classification and regression models using Scikit-learn, achieving baseline
+performance improvements for analytical benchmarks.
+• Queried complex relational databases using SQL to extract relevant feature sets for modeling and
+exploratory data analysis.
+• Collaborated with cross-functional teams to document workflows, data schemas, and model validation
+procedures.
+
+KEY PROJECTS
+Automated Predictive Modeling Pipeline
+Built a end-to-end Python pipeline leveraging Scikit-learn for missing value imputation, feature scaling,
+and hyperparameter tuning across multiple algorithms.
+Data Extraction & Transformation Tool
+Developed standardized SQL scripts to aggregate raw database records into clean Pandas DataFrames
+ready for statistical evaluation.
+
+AREAS OF INTEREST
+Machine Learning
+
+Artificial Intelligence
+
+Data Science
+
+EDUCATION
+Bachelor of Science in Computer Science / Data Science
+Relevant Coursework: Data Structures, Algorithms, Statistics, Applied Machine Learning
+

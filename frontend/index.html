@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Career & Skill Gap Analyzer
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="container">
+
+            <h1>
+                AI Career & Skill Gap Analyzer
+            </h1>
+
+            <p>
+                Analyze your skills, compare them with
+                the job market, and get a personalized
+                career roadmap.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- ============================= -->
+        <!-- INPUT SECTION -->
+        <!-- ============================= -->
+
+        <section
+            class="card"
+            id="input-section"
+        >
+
+            <h2>
+                Start Your Career Analysis
+            </h2>
+
+            <form id="career-form">
+
+                <!-- Resume -->
+
+                <div class="form-group">
+
+                    <label for="resume">
+                        Upload Resume
+                    </label>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.txt"
+                        required
+                    >
+
+                    <small>
+                        Supported formats: PDF, TXT
+                    </small>
+
+                </div>
+
+
+                <!-- Career -->
+
+                <div class="form-group">
+
+                    <label for="target-career">
+                        Target Career
+                    </label>
+
+                    <input
+                        type="text"
+                        id="target-career"
+                        name="target_career"
+                        placeholder="e.g. Machine Learning Engineer"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Internship -->
+
+                <div class="form-group">
+
+                    <label>
+                        Have you completed an internship?
+                    </label>
+
+                    <div class="radio-group">
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="internship_completed"
+                                value="true"
+                                required
+                            >
+
+                            Yes
+
+                        </label>
+
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="internship_completed"
+                                value="false"
+                            >
+
+                            No
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="analyze-button"
+                >
+                    Analyze My Career
+                </button>
+
+            </form>
+
+
+            <!-- Loading -->
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+
+                <div class="spinner"></div>
+
+                <p>
+                    Analyzing your career profile...
+                </p>
+
+                <small>
+                    This may take a little while.
+                </small>
+
+            </div>
+
+
+            <!-- Error -->
+
+            <div
+                id="error-message"
+                class="error hidden"
+            ></div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- RESULTS SECTION -->
+        <!-- ============================= -->
+
+        <section
+            id="results-section"
+            class="hidden"
+        >
+
+            <div class="results-header">
+
+                <h2>
+                    Your Career Analysis
+                </h2>
+
+                <p id="career-name"></p>
+
+            </div>
+
+
+            <!-- Match -->
+
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <h3>
+                        Career Match
+                    </h3>
+
+                    <div
+                        class="score"
+                        id="career-score"
+                    >
+                        --
+                    </div>
+
+                    <p>
+                        Match with your target career
+                    </p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>
+                        Skill Match
+                    </h3>
+
+                    <div
+                        class="score"
+                        id="skill-score"
+                    >
+                        --
+                    </div>
+
+                    <p>
+                        Current skill alignment
+                    </p>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <h3>
+                        Internship
+                    </h3>
+
+                    <div
+                        class="status"
+                        id="internship-status"
+                    >
+                        --
+                    </div>
+
+                    <p>
+                        Internship experience
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Skills -->
+
+            <div class="card">
+
+                <h2>
+                    Your Skills
+                </h2>
+
+                <div
+                    id="matched-skills"
+                    class="skills-container"
+                ></div>
+
+            </div>
+
+
+            <!-- Missing Skills -->
+
+            <div class="card">
+
+                <h2>
+                    Skills You Need
+                </h2>
+
+                <p>
+                    These skills were identified as gaps
+                    for your target career.
+                </p>
+
+                <div
+                    id="missing-skills"
+                    class="skills-container"
+                ></div>
+
+            </div>
+
+
+            <!-- Market Skills -->
+
+            <div class="card">
+
+                <h2>
+                    Current Market Skills
+                </h2>
+
+                <div
+                    id="market-skills"
+                    class="skills-container"
+                ></div>
+
+            </div>
+
+
+            <!-- Similar Jobs -->
+
+            <div class="card">
+
+                <h2>
+                    Similar Jobs
+                </h2>
+
+                <div
+                    id="similar-jobs"
+                ></div>
+
+            </div>
+
+
+            <!-- Roadmap -->
+
+            <div class="card roadmap-card">
+
+                <h2>
+                    Your Learning Roadmap
+                </h2>
+
+                <div
+                    id="learning-roadmap"
+                ></div>
+
+            </div>
+
+
+            <button
+                id="new-analysis"
+                class="secondary-button"
+            >
+                Analyze Another Resume
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            AI Career & Skill Gap Analyzer
+        </p>
+
+    </footer>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

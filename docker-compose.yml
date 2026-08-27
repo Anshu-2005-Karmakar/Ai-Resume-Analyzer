@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  # =========================================
+  # FastAPI Backend
+  # =========================================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: career-backend
+    env_file:
+      - .env
+    volumes:
+      - upload-data:/app/data/uploads
+      - chroma-data:/app/data/knowledge_base/chroma
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  # =========================================
+  # Nginx Frontend + Reverse Proxy
+  # =========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: career-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  upload-data:
+  chroma-data:

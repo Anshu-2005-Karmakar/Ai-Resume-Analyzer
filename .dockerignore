@@ -19,6 +19,8 @@ data/uploads/*
 
 *.log
 
-.env
-
 .DS_Store
+
+frontend/
+notebooks/
+models/
